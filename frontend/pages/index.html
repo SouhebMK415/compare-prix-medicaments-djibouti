@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Prix Médicaments - Djibouti</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="/" class="logo">ComparePrix DJ</a>
+      <ul class="nav-links">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/recherche">Rechercher</a></li>
+        <li><a href="/pharmacie">Espace Pharmacie</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Comparez les prix des médicaments à Djibouti</h1>
+        <p>Trouvez les meilleurs prix pour vos médicaments dans les pharmacies de Djibouti</p>
+
+        <!-- Search Box -->
+        <div class="search-container">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Rechercher un médicament (ex: Paracétamol, Amoxicilline...)"
+              autocomplete="off"
+            >
+            <button class="btn btn-primary" onclick="performSearch()">Rechercher</button>
+          </div>
+          <div class="autocomplete-results" id="autocompleteResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2>Pourquoi utiliser ComparePrix DJ ?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Recherche Simple</h3>
+            <p>Trouvez rapidement le médicament que vous cherchez parmi des centaines de références</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Meilleurs Prix</h3>
+            <p>Comparez les prix en temps réel et économisez sur vos achats de médicaments</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Pharmacies Proches</h3>
+            <p>Trouvez les pharmacies avec leurs adresses et numéros de téléphone</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Contribution Communautaire</h3>
+            <p>Aidez les autres en partageant les prix que vous connaissez</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="hero" style="padding: 3rem 0;">
+      <div class="container text-center">
+        <h2>Vous êtes pharmacien ?</h2>
+        <p class="mb-3">Inscrivez-vous gratuitement pour gérer vos prix et produits</p>
+        <a href="/pharmacie" class="btn btn-secondary">Espace Pharmacie</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 ComparePrix DJ - Comparaison de prix de médicaments à Djibouti</p>
+      <p style="margin-top: 0.5rem; font-size: 0.875rem; opacity: 0.8;">
+        Projet communautaire pour aider les citoyens à trouver les meilleurs prix
+      </p>
+    </div>
+  </footer>
+
+  <script src="../js/search.js"></script>
+</body>
+</html>

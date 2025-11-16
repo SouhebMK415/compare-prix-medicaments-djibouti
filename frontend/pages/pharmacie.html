@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Pharmacie - ComparePrix DJ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="/" class="logo">ComparePrix DJ</a>
+      <ul class="nav-links">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/recherche">Rechercher</a></li>
+        <li><a href="/pharmacie">Espace Pharmacie</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section style="padding: 3rem 0;">
+      <div class="container">
+        <!-- Login/Register View -->
+        <div id="authView">
+          <div style="max-width: 500px; margin: 0 auto;">
+            <h1 class="text-center mb-3">Espace Pharmacie</h1>
+
+            <div id="authAlert"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm" style="background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+              <h2 class="mb-3">Connexion</h2>
+              <form onsubmit="login(event)">
+                <div class="form-group">
+                  <label for="loginEmail">Email</label>
+                  <input
+                    type="email"
+                    id="loginEmail"
+                    class="form-control"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="loginPassword">Mot de passe</label>
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    class="form-control"
+                    required
+                  >
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Se connecter
+                </button>
+              </form>
+              <p class="text-center mt-3">
+                Pas encore inscrit ?
+                <a href="#" onclick="showRegisterForm(); return false;" style="color: #2563eb; font-weight: 500;">
+                  Créer un compte
+                </a>
+              </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden" style="background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+              <h2 class="mb-3">Inscription</h2>
+              <form onsubmit="register(event)">
+                <div class="form-group">
+                  <label for="registerNom">Nom de la pharmacie *</label>
+                  <input
+                    type="text"
+                    id="registerNom"
+                    class="form-control"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="registerAdresse">Adresse *</label>
+                  <input
+                    type="text"
+                    id="registerAdresse"
+                    class="form-control"
+                    placeholder="Ex: Avenue 13, Héron"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="registerQuartier">Quartier *</label>
+                  <input
+                    type="text"
+                    id="registerQuartier"
+                    class="form-control"
+                    placeholder="Ex: Héron, Plateau, Balbala..."
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="registerTelephone">Téléphone *</label>
+                  <input
+                    type="tel"
+                    id="registerTelephone"
+                    class="form-control"
+                    placeholder="+253 21 XX XX XX"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="registerEmail">Email *</label>
+                  <input
+                    type="email"
+                    id="registerEmail"
+                    class="form-control"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="registerPassword">Mot de passe *</label>
+                  <input
+                    type="password"
+                    id="registerPassword"
+                    class="form-control"
+                    minlength="6"
+                    required
+                  >
+                  <small style="color: #6b7280;">Minimum 6 caractères</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Créer mon compte
+                </button>
+              </form>
+              <p class="text-center mt-3">
+                Déjà inscrit ?
+                <a href="#" onclick="showLoginForm(); return false;" style="color: #2563eb; font-weight: 500;">
+                  Se connecter
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard View (after login) -->
+        <div id="dashboardView" class="hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Tableau de bord</h1>
+            <button onclick="logout()" class="btn btn-outline">Déconnexion</button>
+          </div>
+
+          <div id="dashboardAlert"></div>
+
+          <!-- Pharmacy Info -->
+          <div style="background: white; padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 class="mb-2">Informations de la pharmacie</h2>
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Nom</span>
+                <span class="info-value" id="dashNom">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Adresse</span>
+                <span class="info-value" id="dashAdresse">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Téléphone</span>
+                <span class="info-value" id="dashTelephone">-</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value" id="dashEmail">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Medicine Section -->
+          <div style="background: white; padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 class="mb-2">Ajouter/Mettre à jour un médicament</h2>
+            <form id="addMedicamentForm" onsubmit="addMedicament(event)">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div class="form-group">
+                  <label for="medNom">Nom commercial *</label>
+                  <input
+                    type="text"
+                    id="medNom"
+                    class="form-control"
+                    placeholder="Ex: Paracétamol"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="medGenerique">Nom générique</label>
+                  <input
+                    type="text"
+                    id="medGenerique"
+                    class="form-control"
+                    placeholder="Ex: Paracétamol"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="medDosage">Dosage *</label>
+                  <input
+                    type="text"
+                    id="medDosage"
+                    class="form-control"
+                    placeholder="Ex: 500mg"
+                    required
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="medForme">Forme *</label>
+                  <select id="medForme" class="form-control" required>
+                    <option value="">Sélectionner</option>
+                    <option value="Comprimé">Comprimé</option>
+                    <option value="Gélule">Gélule</option>
+                    <option value="Sirop">Sirop</option>
+                    <option value="Solution injectable">Solution injectable</option>
+                    <option value="Crème">Crème</option>
+                    <option value="Pommade">Pommade</option>
+                    <option value="Gouttes">Gouttes</option>
+                    <option value="Suppositoire">Suppositoire</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="medPrix">Prix (FDJ) *</label>
+                  <input
+                    type="number"
+                    id="medPrix"
+                    class="form-control"
+                    placeholder="Ex: 500"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary">
+                Ajouter le médicament
+              </button>
+            </form>
+          </div>
+
+          <!-- Medicines List -->
+          <div style="background: white; padding: 1.5rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h2 class="mb-2">Mes médicaments</h2>
+            <div id="medicamentsList">
+              <p style="color: #6b7280; text-align: center; padding: 2rem;">
+                Chargement...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 ComparePrix DJ - Comparaison de prix de médicaments à Djibouti</p>
+    </div>
+  </footer>
+
+  <script src="../js/pharmacie.js"></script>
+</body>
+</html>
